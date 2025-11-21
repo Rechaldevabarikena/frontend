@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Attendance Tracker</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 400px;
+      margin: 40px auto;
+      padding: 20px;
+      background-color: #f9f9f9;
+      color: #333;
+    }
+    h2 {
+      text-align: center;
+    }
+    ul {
+      list-style: none;
+      padding: 0;
+    }
+    li {
+      margin-bottom: 10px;
+      font-size: 18px;
+    }
+    label {
+      cursor: pointer;
+    }
+    .count {
+      margin-top: 20px;
+      font-weight: bold;
+      font-size: 20px;
+      text-align: center;
+      color: #007BFF;
+    }
+  </style>
+</head>
+<body>
+
+<h2>Attendance Tracker</h2>
+
+<ul id="studentList">
+  <li><label><input type="checkbox" /> Alice Johnson</label></li>
+  <li><label><input type="checkbox" /> Bob Smith</label></li>
+  <li><label><input type="checkbox" /> Charlie Brown</label></li>
+  <li><label><input type="checkbox" /> Diana Green</label></li>
+  <li><label><input type="checkbox" /> Ethan White</label></li>
+</ul>
+
+<div class="count">Total Present: <span id="presentCount">0</span> / 5</div>
+
+<script>
+  const checkboxes = document.querySelectorAll('#studentList input[type="checkbox"]');
+  const countDisplay = document.getElementById('presentCount');
+
+  function updateCount() {
+    let count = 0;
+    checkboxes.forEach(cb => {
+      if (cb.checked) count++;
+    });
+    countDisplay.textContent = count;
+  }
+
+  checkboxes.forEach(cb => {
+    cb.addEventListener('change', updateCount);
+  });
+
+  // Initialize count on page load
+  updateCount();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Interactive Calendar</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 450px;
+      margin: 30px auto;
+      padding: 20px;
+      background: #f9f9f9;
+      color: #333;
+    }
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .calendar {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 5px;
+      text-align: center;
+      user-select: none;
+    }
+    .day-name {
+      font-weight: bold;
+      font-size: 14px;
+      padding: 6px 0;
+      background-color: #ddd;
+      border-radius: 4px;
+    }
+    .date {
+      padding: 10px 0;
+      background-color: white;
+      border-radius: 50%;
+      cursor: pointer;
+      transition: background-color 0.3s, color 0.3s;
+    }
+    .date:hover {
+      background-color: #007BFF;
+      color: white;
+    }
+    .date.selected {
+      background-color: #007BFF;
+      color: white;
+      font-weight: bold;
+    }
+    .events {
+      margin-top: 25px;
+      background: white;
+      border-radius: 8px;
+      padding: 15px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      min-height: 100px;
+    }
+    .event-item {
+      margin-bottom: 15px;
+    }
+    .event-title {
+      font-weight: bold;
+      margin-bottom: 5px;
+    }
+    .event-description {
+      font-style: italic;
+      color: #555;
+    }
+  </style>
+</head>
+<body>
+
+<h2>Interactive Calendar</h2>
+
+<div class="calendar" id="calendar">
+  <!-- Day names and dates will go here -->
+</div>
+
+<div class="events" id="eventDetails">Select a date to see events.</div>
+
+<script>
+  const events = [
+    { date: '2025-11-05', title: 'Math Exam', description: 'Room 101 at 9:00 AM' },
+    { date: '2025-11-12', title: 'Science Fair', description: 'Gymnasium at 2:00 PM' },
+    { date: '2025-11-18', title: 'Parent-Teacher Meeting', description: 'Auditorium at 6:00 PM' },
+    { date: '2025-11-18', title: 'Art Exhibition', description: 'Gallery Hall at 4:00 PM' },
+  ];
+
+  const dayNames = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+  const calendarEl = document.getElementById('calendar');
+  const eventDetailsEl = document.getElementById('eventDetails');
+
+  const today = new Date();
+  const year = today.getFullYear();
+  const month = today.getMonth(); // 0 = January, 10 = November
+
+  // Render day names
+  dayNames.forEach(day => {
+    const dayNameEl = document.createElement('div');
+    dayNameEl.classList.add('day-name');
+    dayNameEl.textContent = day;
+    calendarEl.appendChild(dayNameEl);
+  });
+
+  // Calculate days in month and starting weekday
+  const firstDay = new Date(year, month, 1);
+  const startingDay = firstDay.getDay();
+  const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+  let selectedDate = null;
+
+  // Fill blank slots before first date
+  for (let i = 0; i < startingDay; i++) {
+    const blankCell = document.createElement('div');
+    calendarEl.appendChild(blankCell);
+  }
+
+  // Render calendar dates
+  for (let day = 1; day <= daysInMonth; day++) {
+    const dateEl = document.createElement('div');
+    dateEl.classList.add('date');
+    dateEl.textContent = day;
+
+    const fullDateStr = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+
+    dateEl.addEventListener('click', () => {
+      // Remove selected class from previous
+      if (selectedDate) selectedDate.classList.remove('selected');
+      dateEl.classList.add('selected');
+      selectedDate = dateEl;
+
+      // Filter events for selected date
+      const todaysEvents = events.filter(ev => ev.date === fullDateStr);
+
+      if (todaysEvents.length > 0) {
+        eventDetailsEl.innerHTML = todaysEvents.map(ev =>
+          `<div class="event-item">
+            <div class="event-title">${ev.title}</div>
+            <div class="event-description">${ev.description}</div>
+          </div>`
+        ).join('');
+      } else {
+        eventDetailsEl.textContent = 'No events for this date.';
+      }
+    });
+
+    calendarEl.appendChild(dateEl);
+  }
+</script>
+
+</body>
+</html>

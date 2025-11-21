@@ -1,0 +1,17 @@
+:root{ --gap:16px; --max:1100px; }
+*{box-sizing:border-box}
+body{font-family:system-ui,Segoe UI,Roboto,Arial;line-height:1.4;margin:0;padding:16px;color:#222}
+.site-header{text-align:center;margin-bottom:24px}
+.container{max-width:var(--max);margin:0 auto;display:grid;grid-template-columns:1fr 2fr;gap:var(--gap)}
+.intro{padding:12px}
+.projects{padding:12px}
+.projects-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.project-card{padding:12px;border-radius:8px;border:1px solid #ddd;background:#fff}
+.site-footer{text-align:center;margin-top:24px;padding-top:12px;border-top:1px solid #eee}
+
+
+/* Responsive */
+@media (max-width: 768px){
+.container{grid-template-columns:1fr}
+.projects-grid{grid-template-columns:1fr}
+}

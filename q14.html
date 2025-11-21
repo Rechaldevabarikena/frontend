@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>User Profile Card</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    max-width: 320px;
+    margin: 40px auto;
+    padding: 20px;
+    background-color: #f9f9f9;
+    color: #333;
+  }
+  .card {
+    background-color: white;
+    border-radius: 12px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.1);
+    padding: 20px;
+    text-align: center;
+  }
+  .name {
+    font-size: 24px;
+    font-weight: bold;
+    margin: 0;
+  }
+  .age {
+    color: #777;
+    margin: 8px 0 15px;
+    font-size: 18px;
+  }
+  .bio {
+    font-size: 16px;
+    line-height: 1.4;
+    color: #555;
+  }
+</style>
+</head>
+<body>
+
+<div class="card">
+  <p class="name" id="name">Alice Johnson</p>
+  <p class="age" id="age">Age: 29</p>
+  <p class="bio" id="bio">Passionate web developer and designer who loves building user-friendly applications.</p>
+</div>
+
+<script>
+  // Example props simulation:
+  const user = {
+    name: 'Alice Johnson',
+    age: 29,
+    bio: 'Passionate web developer and designer who loves building user-friendly applications.'
+  };
+
+  document.getElementById('name').textContent = user.name;
+  document.getElementById('age').textContent = 'Age: ' + user.age;
+  document.getElementById('bio').textContent = user.bio;
+</script>
+
+</body>
+</html>

@@ -1,0 +1,60 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>ClickEvent Component</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    max-width: 400px;
+    margin: 50px auto;
+    padding: 20px;
+    text-align: center;
+    background-color: #fafafa;
+    color: #333;
+  }
+  button {
+    padding: 12px 25px;
+    font-size: 18px;
+    background-color: #007BFF;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.25s ease;
+  }
+  button:hover {
+    background-color: #0056b3;
+  }
+  #message {
+    margin-top: 20px;
+    font-size: 20px;
+    color: #007BFF;
+    font-weight: bold;
+  }
+</style>
+</head>
+<body>
+
+<button id="clickButton">Click Me</button>
+<div id="message"></div>
+
+<script>
+  const button = document.getElementById('clickButton');
+  const messageDiv = document.getElementById('message');
+  let clicked = false;
+
+  button.addEventListener('click', () => {
+    if (!clicked) {
+      messageDiv.textContent = 'Button has been clicked!';
+      clicked = true;
+    } else {
+      alert('Button clicked again!');
+    }
+  });
+</script>
+
+</body>
+</html>

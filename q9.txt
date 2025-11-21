@@ -1,0 +1,100 @@
+✅ Question 9 – Demonstrating Core Git Commands (Full Steps & Commands)
+Scenario:
+You are working on a student-portal project and need to perform various Git operations.
+
+1. Initialize a Git repository
+git init
+
+This creates a new .git folder and starts version control.
+
+2. Add files to staging
+git add .
+
+Stages ALL files (or you can do git add app.js etc).
+
+3. Commit changes with a message
+git commit -m "Initial project setup"
+
+
+4. Create a branch feature-login
+git branch feature-login
+
+Or directly:
+git checkout -b feature-login
+
+
+5. Make a small change in app.js and commit in the branch
+After editing the file:
+git add app.js
+git commit -m "Added login UI in app.js"
+
+
+6. Switch back to main branch
+git checkout main
+
+
+7. Change style.css and commit
+After editing:
+git add style.css
+git commit -m "Updated styles in style.css"
+
+
+8. Merge feature-login into main
+git merge feature-login
+
+If no conflict: merge completes.
+
+9. Handle merge conflicts (If they occur)
+If both branches edited the same lines in app.js, Git will show conflict markers:
+<<<<<<< HEAD
+(Changes from main branch)
+=======
+(Changes from feature-login branch)
+>>>>>>> feature-login
+
+To resolve:
+
+
+Open the file
+
+
+Delete the conflict markers
+
+
+Keep the correct combined content
+
+
+Save the file
+
+
+Stage and commit the resolved version:
+
+
+git add app.js
+git commit -m "Resolved merge conflict between main and feature-login"
+
+
+10. Use git diff to view changes
+Compare working directory with last commit:
+git diff
+
+Compare two commits:
+git diff HEAD~1 HEAD
+
+
+11. Undo changes using git reset and git checkout
+Unstage a file:
+git reset HEAD style.css
+
+Discard local changes in a file:
+git checkout -- style.css
+
+(Modern command: git restore)
+
+12. Tag the latest commit as v1.0
+git tag -a v1.0 -m "Version 1.0 release"
+
+Push tags (if using remote):
+git push --tags
+
+

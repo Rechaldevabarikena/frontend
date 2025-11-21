@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Responsive Student Card</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #eef4ff;
+        padding: 20px;
+    }
+
+    .card {
+        background: white;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0px 3px 10px rgba(0,0,0,0.1);
+        max-width: 400px;
+        margin: auto;
+        display: flex;
+        gap: 15px;
+        align-items: center;
+        transition: 0.3s ease;
+    }
+
+    .card.vertical {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .card.horizontal {
+        flex-direction: row;
+        text-align: left;
+    }
+
+    img {
+        width: 100px;
+        height: 100px;
+        border-radius: 10px;
+        object-fit: cover;
+    }
+
+    .details h3 {
+        margin: 0;
+    }
+</style>
+</head>
+
+<body>
+
+<h2 style="text-align:center;">Responsive Student Component</h2>
+
+<div id="studentCard" class="card">
+    <img src="https://via.placeholder.com/100" alt="Student Image" />
+    <div class="details">
+        <h3>John Doe</h3>
+        <p>Class: 10th Grade</p>
+        <p>Email: john@example.com</p>
+    </div>
+</div>
+
+<script>
+    const card = document.getElementById("studentCard");
+
+    function updateLayout() {
+        if (window.innerWidth > 768) {
+            card.classList.remove("vertical");
+            card.classList.add("horizontal");
+        } else {
+            card.classList.remove("horizontal");
+            card.classList.add("vertical");
+        }
+    }
+
+    // Initial check
+    updateLayout();
+
+    // Update layout on resize
+    window.addEventListener("resize", updateLayout);
+</script>
+
+</body>
+</html>

@@ -1,0 +1,68 @@
+Question 4 – Git Branching & Merge Conflict Resolution
+Two developers (Alice and Bob) are working on the same file App.js in separate branches (feature1 and feature2). Both modify the same function.
+Create two branches and make conflicting changes.
+Step 1: Initial Setup
+Start with a Git repository containing a file App.js.
+
+bash
+git init
+echo "function greet() { console.log('Hello from main branch'); }" > App.js
+git add App.js
+git commit -m "Initial commit with greet function"
+Step 2: Create two branches for Alice and Bob
+git branch feature1
+git branch feature2
+Step 3: Make conflicting changes
+On feature1 branch (Alice):
+
+bash
+git checkout feature1
+# Modify greet function
+echo "function greet() { console.log('Hello from Alice feature1 branch'); }" > App.js
+git commit -am "Alice updates greet function in feature1"
+On feature2 branch (Bob):
+
+bash
+git checkout feature2
+# Modify greet function differently
+echo "function greet() { console.log('Hello from Bob feature2 branch'); }" > App.js
+git commit -am "Bob updates greet function in feature2"
+Step 4: Merge feature1 into main branch
+bash
+git checkout main
+git merge feature1
+# This will work cleanly as no conflicts yet
+Step 5: Merge feature2 into main branch — conflict arises
+bash
+git merge feature2
+# Git reports conflict in App.js
+Step 6: Resolve the conflict manually
+Open App.js, you will see conflict markers like:
+
+js
+<<<<<<< HEAD
+function greet() { console.log('Hello from Alice feature1 branch'); }
+=======
+function greet() { console.log('Hello from Bob feature2 branch'); }
+>>>>>>> feature2
+Edit this to resolve the conflict, for example, combine both messages or choose one:
+
+js
+function greet() {
+  console.log('Hello from Alice feature1 branch');
+  console.log('Hello from Bob feature2 branch');
+}
+Step 7: Finalize the merge
+bash
+git add App.js
+git commit -m "Resolve merge conflict between feature1 and feature2 branches"
+Summary:
+Step	Description
+1	Initialize repo with base file
+2	Create branches feature1 (Alice) and feature2 (Bob)
+3	Modify same function differently in both branches
+4	Merge feature1 into main (no conflict)
+5	Merge feature2 into main (conflict arises)
+6	Edit conflicting file manually to resolve conflict
+7	Complete merge by committing resolved file
+This demonstrates creating branches, causing conflicts, and resolving them manually during a merge.
